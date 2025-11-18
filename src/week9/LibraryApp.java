@@ -1,62 +1,71 @@
 package week9;
 
-import java.util.ArrayList;
+//import java.util.ArrayList;
+import java.util.Scanner;
 
 public class LibraryApp {
     public static void main(String[] args) {
 
-        // ============================================================
-        // TODO 1: Create a Library object 
-        //
-        // ============================================================
-    	
     	Library library = new Library();
 
-        // ============================================================
-        // TODO 2: Library object has an ArrayList. 
-    	// Add three books using the Library’s addBook() method
-    	 //What do you pass into the method
-        // 
-        // ============================================================
-    	
-    	library.addBook("Educated", "Tara Westover");
-    	library.addBook("Dune", "Frank Herbert");
-    	library.addBook("Foundation", "Isaac Asimov");
-
-        // ============================================================
-        // TODO 3: Display all books currently stored in the ArrayList
-        // Use library.listItems();
-        // ============================================================
-        
-    	System.out.println("\nListing all items:");
-        library.listItems();
-
-
+    	//library.loadFromFile("books.txt");
+    	//library.listItems();
        
-         ArrayList<LibraryItem> items = library.getItems();
-         System.out.println("\nThere are currently " + items.size() + " items in the ArrayList.");
+        Scanner input = new Scanner(System.in);
 
+        int choice;
 
-        // ============================================================
-        // TODO 5: Demonstrate Borrowable behaviour on the first item
-        // Steps:
-        //  • Check that the list is not empty
-        //  • Get the first item from the ArrayList
-        //  • Use instanceof to check if it implements Borrowable
-        //  • Cast it and call borrow() and giveBack() to test behaviour
-        // ============================================================
-        
-        if (!items.isEmpty()) {
-            LibraryItem first = items.get(0);
-            if (first instanceof Borrowable) {
-                Borrowable b = (Borrowable) first;
-                System.out.println("\nBorrowing and returning the first book:");
-                b.borrow("Alice");
-                System.out.println(first);
-                b.giveBack();
-                System.out.println(first);
+        do {
+            printMenu();
+            System.out.print("Enter choice: ");
+
+            // Basic guard against non-int input
+            while (!input.hasNextInt()) {
+                System.out.println("Please enter a number from the menu.");
+                input.nextLine();
             }
-        }
-        
+            choice = input.nextInt();
+            input.nextLine(); // clear newline
+
+            switch (choice)
+            {
+                case 1:
+                    library.loadFromFile("books.txt");
+                    break;
+
+                case 2:
+                    library.listItems();
+                    break;
+
+                case 3:
+                    library.saveToFile("books_output.txt");
+                    break;
+
+                case 4:
+                    System.out.println("Exiting LibraryApp. Goodbye!");
+                    break;
+
+                default:
+                    System.out.println("Invalid option. Please choose 1-4.");
+            }
+
+            System.out.println();
+
+        } while (choice != 4);
+
+        input.close();
     }
+
+    private static void printMenu() 
+    {
+    	
+        System.out.println("===== Library Menu =====");
+        System.out.println("1. Load books from file");
+        System.out.println("2. List all books");
+        System.out.println("3. Save books to file books_ouput.txt");
+        System.out.println("4. Exit");
+        System.out.println("========================");
+    }
+        
+    
 }

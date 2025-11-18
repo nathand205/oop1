@@ -6,9 +6,9 @@ public class Book extends LibraryItem implements Borrowable {
 	private boolean isBorrowed;
 	private String borrower;
 	
-	public Book(int id, String title, String author)
+	public Book(String title, String author)
 	{
-		super(id, title);
+		super(title);
 		this.author = author;
 		this.isBorrowed = false;
 	}
@@ -53,8 +53,9 @@ public class Book extends LibraryItem implements Borrowable {
 	@Override
 	public String toDataString()
 	{
-		return "BOOK;" + getId() + ";" + getTitle() + ";" + author + ";" + isBorrowed() + ";" + getBorrower();
+		return String.format("%-40s; %s", getTitle(), author);
 	}
+
 	
 	
 }

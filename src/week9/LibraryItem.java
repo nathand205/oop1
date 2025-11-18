@@ -2,13 +2,17 @@ package week9;
 
 public abstract class LibraryItem {
 
-    private final int id;
-    private final String title;
+	
+	
+	private static int nextId = 1;
+	
+    private int id;
+    private String title;
 
     // Constructor: assigns a formatted ID and increments the shared counter
-    public LibraryItem(int id, String title) {
+    public LibraryItem(String title) {
         this.title = title;
-        this.id = id;
+        this.id = nextId++;
     }
 
     public int getId() { 

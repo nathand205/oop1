@@ -1,46 +1,26 @@
 package week9;
 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Library {
 	
 	
-    
- // ============================================================
-    // Fields
-    // ============================================================
-
-    // TODO: Complete this declaration 
-    // This ArrayList will store all library items (e.g. Book, Movie)
     private ArrayList<LibraryItem> items = new ArrayList<>();
 
-    // TODO: Create a variable nextId to act as a counter 
-    //       to store the unique ID for each Book or Movie item
  
-    private static int nextId = 1;
-
-
-    // ============================================================
-    // Constructor
-    // ============================================================
-
     public Library() {
         // Nothing special to do here yet
     }
 
-
-    // ============================================================
-    // Methods
-    // ============================================================
-
-    // TODO: Complete this method to add a new Book into the ArrayList
-    // Steps:
-    //  • Create a new Book using nextId, title, and author
-    //  • Add it to the ArrayList
-    //  • Increment nextId
-    //  • Print a confirmation message
+    
     public void addBook(String title, String author) {
-        Book book = new Book(nextId++, title, author);
+        Book book = new Book(title, author);
 
         // TODO: Add the Book to the ArrayList
         items.add(book);
@@ -48,11 +28,7 @@ public class Library {
         System.out.println("Added: " + book);
     }
 
-
-    // TODO: Complete this method to list all items currently in the ArrayList
-    // Steps:
-    //  • If the list is empty, print "No items in the library."
-    //  • Otherwise, loop through the ArrayList and print each item
+    
     public void listItems() {
         if (items.isEmpty()) {
             System.out.println("No items in the library.");
@@ -66,12 +42,62 @@ public class Library {
     }
 
 
-    // ============================================================
-    // Accessor
-    // ============================================================
-
-    // This method returns the ArrayList (used later for file I/O)
     public ArrayList<LibraryItem> getItems() {
         return items;
     }
+    
+    
+    public void loadFromFile(String fileName)
+    {
+    	File file = new File(fileName);
+
+        try (Scanner sc = new Scanner(file)) {
+
+            while (sc.hasNextLine()) {
+                String line = sc.nextLine().trim();
+                
+                if (line.isEmpty()) {
+                    continue; // skip blank lines
+                }
+
+                String[] parts = line.split(";");
+
+                // simple defensive check
+                if (parts.length == 2) {
+                	
+                    String title   = parts[0].trim();
+                    String author = parts[1].trim();
+
+                    items.add(new Book(title, author));
+                    
+                } else {
+                    System.out.println("Skipping malformed line: " + line);
+                }
+            }
+            
+            System.out.println("Successfully read " + items.size() + " books from file.");
+
+        } catch (FileNotFoundException e) {
+            System.out.println("Could not find file: " + fileName + " (" + e.getMessage() + ")");
+        }
+
+        //return items;
+    }
+    
+    
+    public void saveToFile(String fileName) {
+        try (PrintWriter out = new PrintWriter(new FileWriter(fileName))) {
+
+            for (LibraryItem i : items)
+            {
+                out.println(i.toDataString());
+            }
+
+            System.out.println("File overwritten successfully.");
+
+        } catch (IOException e) {
+            System.out.println("Error writing file: " + e.getMessage());
+        }
+    }
+    
 }
